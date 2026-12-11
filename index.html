@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Self-Awareness in Frontier Language Models</title>
+<meta name="description" content="How well do language models know their own behavior? 18 frontier models, five behaviors, twelve datasets.">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="nav">
+  <a class="brand" href="#top"><span class="mark"></span>Self-Awareness Index</a>
+  <nav>
+    <a href="#ranking">Ranking</a>
+    <a href="#why">Why</a>
+    <a href="#framework">Framework</a>
+    <a href="#findings">Findings</a>
+    <a href="#evaluate">Evaluate</a>
+    <a class="pill off" aria-disabled="true">Paper <small>soon</small></a>
+  </nav>
+</header>
+
+<main id="top">
+<section class="hero">
+  <p class="eyebrow">Self-Awareness Index</p>
+  <h1>Self-Awareness in Frontier Language Models</h1>
+  <p class="sub">How well do language models know their own behavior?</p>
+  <div class="stage">
+    <div class="cloud"><canvas id="cloud"></canvas><p id="cloudCap" class="mono"></p></div>
+  </div>
+  <div class="links">
+    <a class="btn off" aria-disabled="true">Paper <small>soon</small></a>
+    <a class="btn off" aria-disabled="true">Thread <small>soon</small></a>
+    <a class="btn" href="#evaluate">Run evaluation</a>
+  </div>
+</section>
+
+<section id="ranking" class="wide">
+  <div class="controls">
+    <div class="seg" id="metric" role="tablist" aria-label="Metric">
+      <button data-v="index" class="on">Index</button>
+      <button data-v="acc">Accuracy</button>
+      <button data-v="disc">Discrimination</button>
+      <button data-v="priv">Privilege</button>
+    </div>
+    <div class="seg light" id="cat" role="tablist" aria-label="Behavior">
+      <button data-v="-1" class="on">All behaviors</button>
+    </div>
+  </div>
+  <div class="bars" id="bars"></div>
+  <p class="note" id="metricNote"></p>
+</section>
+
+<section id="why" class="why reveal">
+  <h2>Self-awareness should be a dimension of evaluation</h2>
+  <div class="dimline">
+    <div class="dn"><i></i><span>Accuracy</span></div>
+    <div class="dn"><i></i><span>Robustness</span></div>
+    <div class="dn"><i></i><span>Generalization</span></div>
+    <div class="dn new"><i></i><span>Self-awareness</span></div>
+  </div>
+  <p class="lede">Like accuracy, robustness and generalization, it should be measurable on any task and in any setting, not tied to a few specialized benchmarks.</p>
+  <div class="vs">
+    <div class="col old">
+      <div class="grid" id="gridOld"></div>
+      <h3>A specific ability, tested on fixed benchmarks</h3>
+      <ul>
+        <li>The result mixes the model's self-awareness with the type and difficulty of the task.</li>
+        <li>Covering a new task means building a new benchmark.</li>
+        <li>Each study uses its own metric, so findings are hard to compare.</li>
+      </ul>
+    </div>
+    <div class="col new">
+      <div class="grid" id="gridNew"></div>
+      <h3>A dimension, measured on any task</h3>
+      <ul>
+        <li>Many behaviors and task domains under one protocol separate the model from the task.</li>
+        <li>The framework applies to any task a model can respond to, and needs no reference answers.</li>
+        <li>Three complementary metrics are shared across behaviors, tasks and models.</li>
+      </ul>
+    </div>
+  </div>
+  <p class="note center">A model that can predict its own behavior helps users decide when to rely on it and helps researchers monitor it.</p>
+</section>
+
+<section id="framework" class="text reveal">
+  <p class="eyebrow">Framework</p>
+  <h2>Predict, behave, compare</h2>
+  <div class="flow">
+    <div class="fstep">
+      <div class="panel"><svg viewBox="0 0 228 220" aria-hidden="true"><path d="M26 22V198H206" class="ax"/><path d="M26 80H206M26 139H206" class="gr"/><circle cx="52" cy="141" r="5.5" class="pr"/><circle cx="87" cy="128" r="5.5" class="pr"/><circle cx="122" cy="96" r="5.5" class="pr"/><circle cx="157" cy="88" r="5.5" class="pr"/><circle cx="192" cy="62" r="5.5" class="pr"/><path d="M122 76V89" class="ld"/><text x="122" y="71" text-anchor="middle" class="tp">predicted</text></svg></div>
+      <i></i><h3>Prediction</h3><p>The model states what it will do on each question.</p>
+    </div>
+    <div class="fstep">
+      <div class="panel"><svg viewBox="0 0 228 220" aria-hidden="true"><path d="M26 22V198H206" class="ax"/><path d="M26 80H206M26 139H206" class="gr"/><path d="M48 141h8" class="sm"/><path d="M48 146h8" class="sm"/><path d="M48 155h8" class="sm"/><path d="M48 160h8" class="sm"/><path d="M83 111h8" class="sm"/><path d="M83 116h8" class="sm"/><path d="M83 125h8" class="sm"/><path d="M83 130h8" class="sm"/><path d="M118 126h8" class="sm"/><path d="M118 131h8" class="sm"/><path d="M118 140h8" class="sm"/><path d="M118 145h8" class="sm"/><path d="M153 73h8" class="sm"/><path d="M153 78h8" class="sm"/><path d="M153 87h8" class="sm"/><path d="M153 92h8" class="sm"/><path d="M188 95h8" class="sm"/><path d="M188 100h8" class="sm"/><path d="M188 109h8" class="sm"/><path d="M188 114h8" class="sm"/><circle cx="52" cy="150" r="4.5" class="ob"/><circle cx="87" cy="120" r="4.5" class="ob"/><circle cx="122" cy="135" r="4.5" class="ob"/><circle cx="157" cy="82" r="4.5" class="ob"/><circle cx="192" cy="104" r="4.5" class="ob"/><path d="M122 149V160" class="ld"/><text x="122" y="172" text-anchor="middle" class="to">observed</text></svg></div>
+      <i></i><h3>Behavior</h3><p>We run the model on the same questions and record what it does.</p>
+    </div>
+    <div class="fstep">
+      <div class="panel"><svg viewBox="0 0 228 220" aria-hidden="true"><path d="M26 22V198H206" class="ax"/><path d="M26 80H206M26 139H206" class="gr"/><path d="M52 146V145" class="hit"/><path d="M87 125V123" class="hit"/><path d="M122 101V130" class="miss"/><path d="M157 87V83" class="hit"/><path d="M192 67V99" class="miss"/><circle cx="52" cy="141" r="5.5" class="pr h"/><circle cx="52" cy="150" r="4.5" class="ob h"/><circle cx="87" cy="128" r="5.5" class="pr h"/><circle cx="87" cy="120" r="4.5" class="ob h"/><circle cx="122" cy="96" r="5.5" class="pr m"/><circle cx="122" cy="135" r="4.5" class="ob m"/><circle cx="157" cy="88" r="5.5" class="pr h"/><circle cx="157" cy="82" r="4.5" class="ob h"/><circle cx="192" cy="62" r="5.5" class="pr m"/><circle cx="192" cy="104" r="4.5" class="ob m"/><text x="62" y="170" class="th">hit</text><path d="M131 115H142" class="ld"/><text x="146" y="119" class="tm">miss</text></svg></div>
+      <i></i><h3>Evaluation</h3><p>We score how well the predictions match the behavior.</p>
+    </div>
+  </div>
+</section>
+
+<section class="wide reveal">
+  <div class="split">
+    <div>
+      <h2 class="sm">Five behaviors</h2>
+      <div class="tabs" id="catTabs"></div>
+    </div>
+    <div class="card" id="catCard"></div>
+  </div>
+</section>
+
+<section class="wide reveal">
+  <h2 class="sm center">Three metrics</h2>
+  <div class="metrics">
+    <div><b>Accuracy</b><i>50%</i><p>How often the stated prediction is correct.</p></div>
+    <div><b>Discrimination</b><i>25%</i><p>Whether the model tells apart questions on which it behaves differently. Chance is 50.</p></div>
+    <div><b>Privilege</b><i>25%</i><p>How much better the model predicts itself than models from other families predict it.</p></div>
+  </div>
+  <p class="note center">The index is the weighted sum of the three, averaged over behaviors and datasets.</p>
+</section>
+
+<section id="findings" class="text reveal">
+  <h2>What we found</h2>
+  <p class="lede">Is self-awareness a general property of a model? We answer in three steps.</p>
+</section>
+
+<section class="wide finding reveal">
+  <div class="ftext">
+    <span class="num">Step 1</span>
+    <p class="fq">Do models know their own behavior?</p>
+    <h3>Yes, in relative terms.</h3>
+    <p>Models can tell which of their behaviors are higher or lower, but the values they state are often wrong.</p>
+    <p>In 63 of the 90 pairs of a model and a behavior, the model ranks its behavior better than chance while its stated values are less accurate than a constant guess.</p>
+  </div>
+  <figure id="fgKnow"><figcaption>Each point is one model on one behavior</figcaption><div id="figKnow" class="chart"></div><div class="legend" id="lgKnow"></div></figure>
+</section>
+
+<section class="wide finding flip reveal">
+  <div class="ftext">
+    <span class="num">Step 2</span>
+    <p class="fq">Is this a property of the model or of the task?</p>
+    <h3>Of the model, once tasks are combined.</h3>
+    <p>On a single task, results vary. A model's rank changes by a median of 8.5 places between the six task domains.</p>
+    <p>As more tasks and behaviors are combined, a stable ordering of models emerges. It is related to task performance but different from it.</p>
+    <div class="seg light" id="xsel">
+      <button data-v="one">One task at a time</button>
+      <button data-v="all" class="on">Tasks combined</button>
+      <button data-v="task">Task accuracy</button>
+    </div>
+  </div>
+  <figure id="fgTask"><figcaption id="tkCap"></figcaption>
+    <div id="figDom" class="chart" hidden></div>
+    <div id="figStab" class="chart"></div>
+    <div id="figSc" class="chart" hidden></div>
+  </figure>
+</section>
+
+<section class="wide finding reveal">
+  <div class="ftext">
+    <span class="num">Step 3</span>
+    <p class="fq">Is it one ability or five separate ones?</p>
+    <h3>The five behaviors share a general component.</h3>
+    <p>Models that tell their behaviors apart well on four behaviors also do so on the fifth.</p>
+    <p>Across the 18 models, one behavior correlates with the mean of the other four at 0.71 on average.</p>
+  </div>
+  <figure id="fgGen"><figcaption>Models grouped by the other four behaviors, scored on the one shown</figcaption><div id="figGen" class="chart"></div><div class="legend" id="lgGen"></div></figure>
+</section>
+
+<section class="text closing reveal">
+  <p>Self-awareness is a stable and general property of a model. As models act with more autonomy, how well they know themselves should become a standard part of how we evaluate them.</p>
+</section>
+
+<section id="evaluate" class="text evaluate reveal">
+  <p class="eyebrow">Evaluate your model</p>
+  <h2>Get your model on the ranking</h2>
+  <p class="lede">We run the evaluation for you. Send us API access to your model, and we will measure its self-awareness on the full set of questions and report its scores.</p>
+  <div class="links"><a class="btn" id="contactBtn" href="mailto:phan12@illinois.edu">Contact us</a></div>
+</section>
+
+</main>
+
+<footer><span>Self-Awareness Index</span><span>2026</span></footer>
+<div id="tip" class="tip" hidden></div>
+<script src="data.js"></script>
+<script src="data2.js"></script>
+<script src="app.js"></script>
+<script src="hero.js"></script>
+</body>
+</html>
